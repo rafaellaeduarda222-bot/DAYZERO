@@ -1,0 +1,896 @@
+/* === IMPORTAÇÃO DE FONTES ESTILO HUD/CYBERPUNK === */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&display=swap');
+
+/* === RESET E VARIÁVEIS GLOBAIS === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+:root {
+    --bg-deep: #07080C;
+    --card-bg: rgba(14, 16, 23, 0.75);
+    --border-glass: rgba(255, 255, 255, 0.07);
+    --neon-cyan: #06B6D4;
+    --neon-purple: #D946EF;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+}
+
+body {
+    background-color: var(--bg-deep);
+    /* Fundo com um gradiente atmosférico sutil estilo Lo-Fi/Cyberpunk */
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(217, 70, 239, 0.04) 0%, transparent 40%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* === NAVBAR SUPERIOR (HUD) === */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: rgba(7, 8, 12, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-glass);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+nav button:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+nav button.active {
+    color: var(--neon-cyan);
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.15);
+}
+
+/* === CONTAINER PRINCIPAL === */
+.main-container {
+    flex: 1;
+    padding: 48px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* === SISTEMA DE ABAS === */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === TIPOGRAFIA E TÍTULOS === */
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+}
+
+h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+/* === CARDS COM GLASSMORPHISM === */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(16px);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* === FORMULÁRIOS E INPUTS === */
+.quest-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.quest-form input, .quest-form select {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 12px 16px;
+    border-radius: 10px;
+    outline: none;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+.quest-form input:focus, .quest-form select:focus {
+    border-color: var(--neon-cyan);
+}
+
+.quest-form input {
+    flex: 1;
+}
+
+.quest-form select option {
+    background: #12141C;
+    color: var(--text-main);
+}
+
+.quest-form button {
+    background: linear-gradient(135deg, var(--neon-cyan), #0284C7);
+    color: #07080C;
+    border: none;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.quest-form button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+/* === LISTA DE MISSÕES === */
+.quest-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quest-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.quest-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.quest-item.done {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+
+.quest-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.quest-label input[type="checkbox"] {
+    accent-color: var(--neon-purple);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.quest-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.quest-xp {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--neon-cyan);
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: #EF4444;
+}
+
+/* === BARRAS DE XP E PROGRESSO === */
+.xp-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+}
+
+/* === ABA PERFIL (FICHA DE PERSONAGEM) === */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 28px;
+}
+
+.profile-sidebar {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.avatar-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--bg-deep);
+    box-shadow: 0 0 25px rgba(217, 70, 239, 0.25);
+}
+
+.level-badge {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-deep);
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+}
+
+.player-name {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+}
+
+.player-title {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+}
+
+.stats-list {
+    width: 100%;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.stat-item strong {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-cyan);
+}
+
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.skill-row {
+    margin-bottom: 20px;
+}
+
+.skill-row:last-child {
+    margin-bottom: 0;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.skill-info span:last-child {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.badges-grid {
+    display: flex;
+    gap: 16px;
+}
+
+.badge {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+}
+
+.badge.unlocked {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 15px rgba(217, 70, 239, 0.3);
+    background: rgba(217, 70, 239, 0.05);
+}
+
+.badge.locked {
+    opacity: 0.3;
+}
+
+/* === ABA HISTÓRICO (LOG) === */
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.history-list li {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    display: flex;
+    gap: 16px;
+    font-size: 0.9rem;
+    align-items: center;
+}
+
+/* === CAMPANHAS EM DESTAQUE (TELA CENTRAL) === */
+.featured-campaigns-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.featured-camp-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 18px;
+    transition: border-color 0.2s;
+}
+
+.featured-camp-item:hover {
+    border-color: rgba(217, 70, 239, 0.3);
+}
+
+.featured-camp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.camp-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--neon-cyan);
+}
+
+.camp-percent {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    font-weight: bold;
+}
+
+.featured-camp-item h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.advance-btn {
+    background: rgba(217, 70, 239, 0.1);
+    border: 1px solid rgba(217, 70, 239, 0.3);
+    color: var(--neon-purple);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.advance-btn:hover {
+    background: var(--neon-purple);
+    color: var(--bg-deep);
+    box-shadow: 0 0 12px rgba(217, 70, 239, 0.4);
+}
+
+/* === CONTADOR DE CRÉDITOS NA NAVBAR === */
+.credits-pill {
+    background: rgba(217, 70, 239, 0.1);
+    border: 1px solid rgba(217, 70, 239, 0.3);
+    color: var(--text-main);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.credits-pill span {
+    color: var(--neon-purple);
+}
+
+/* === RASTREADOR DE CONSISTÊNCIA SEMANAL === */
+.week-tracker {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.day-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.day-box.today {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.day-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.day-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.day-box.active {
+    background: rgba(6, 182, 212, 0.08);
+    border-color: rgba(6, 182, 212, 0.35);
+}
+
+.day-box.active .day-name {
+    color: var(--neon-cyan);
+}
+
+.day-box.active .day-dot {
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* === LOJA DE RECOMPENSAS === */
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.reward-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.reward-icon {
+    font-size: 2rem;
+}
+
+.reward-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 14px;
+}
+
+.reward-cost {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-purple);
+    font-weight: bold;
+}
+
+.redeem-btn {
+    background: var(--neon-cyan);
+    color: var(--bg-deep);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.redeem-btn:hover:not(.locked) {
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+}
+
+.redeem-btn.locked {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+/* === CAMADA DE ATMOSFERA CYBERPUNK / LO-FI === */
+
+/* 1. Grade tática sutil no fundo (estilo HUD de jogo) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; /* Garante que a grade não atrapalhe cliques */
+    z-index: -1;
+}
+
+/* 2. Título principal com degradê neon sutil */
+h1 {
+    background: linear-gradient(90deg, #F8FAFC 30%, #06B6D4 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* 3. Efeito de elevação e brilho nos Cards ao passar o mouse */
+.card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(6, 182, 212, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(6, 182, 212, 0.05);
+}
+
+/* Linha de brilho superior sutil em cada card */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.4), rgba(217, 70, 239, 0.4), transparent);
+    opacity: 0.6;
+}
+
+/* 4. Animação de brilho pulsante na barra de XP */
+.xp-bar-fill {
+    position: relative;
+    overflow: hidden;
+}
+
+.xp-bar-fill::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+    100% { left: 200%; }
+}
+
+/* 5. Efeito tático nos itens de missão */
+.quest-item {
+    position: relative;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.quest-item:hover {
+    border-left-color: var(--neon-cyan);
+    transform: translateX(4px);
+    background: rgba(6, 182, 212, 0.04);
+}
+
+.quest-item.done {
+    border-left-color: var(--neon-purple);
+}
+
+/* 6. Barra de rolagem (Scrollbar) personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #07080C;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+}
+
+/* === BANNER LO-FI DO PERFIL === */
+.profile-banner {
+    width: 100%;
+    height: 160px;
+    border-radius: 16px;
+    margin-bottom: -40px; /* Faz o card de perfil sobrepor levemente o banner */
+    background:
+        linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(217, 70, 239, 0.12)),
+        url('../img/skyline.svg') center bottom / cover no-repeat;
+    border: 1px solid var(--border-glass);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 20%, var(--bg-deep) 100%);
+}
+
+.banner-tag {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--neon-cyan);
+    background: rgba(7, 8, 12, 0.7);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.profile-grid {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+/* === AJUSTES === */
+
+/* Hoje + ativo: mantém o destaque de "hoje" */
+.day-box.today.active { border-color: rgba(255, 255, 255, 0.35); }
+
+/* Título: sem espaço extra embaixo */
+h1 { display: block; width: fit-content; }
+
+/* Safari */
+.card, .navbar {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Fonte pixel nos elementos de "HUD" (adicione Silkscreen ao import, veja abaixo) */
+.logo, .level-badge, .avatar-placeholder, .credits-pill, .banner-tag {
+    font-family: 'Silkscreen', 'Share Tech Mono', monospace;
+}
+
+/* Orbes de luz atrás dos cards: é isso que faz o vidro aparecer */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(420px circle at 12% 22%, rgba(217, 70, 239, 0.22), transparent 70%),
+        radial-gradient(520px circle at 88% 72%, rgba(6, 182, 212, 0.20), transparent 70%);
+    filter: blur(40px);
+}
+
+/* Acessibilidade */
+button:focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .navbar { flex-wrap: wrap; gap: 12px; padding: 16px 20px; }
+    nav { order: 3; width: 100%; overflow-x: auto; }
+    nav button { white-space: nowrap; }
+    .main-container { padding: 24px 20px; }
+    .grid-layout, .profile-grid { grid-template-columns: 1fr; }
+    .week-tracker { gap: 6px; }
+    .quest-form { flex-wrap: wrap; }
+}
+
+/* === PASSE PIXEL / CYBERPUNK === */
+
+/* Títulos e números em pixel font */
+h1, h2, .logo, .player-name, .quest-xp, .camp-percent,
+.reward-cost, .stat-item strong, .level-badge, .credits-pill {
+    font-family: 'Silkscreen', 'Share Tech Mono', monospace;
+    letter-spacing: 1px;
+}
+h1 { font-size: 1.9rem; text-shadow: 0 0 18px rgba(6, 182, 212, 0.35); }
+h2 { font-size: 0.95rem; text-transform: uppercase; color: var(--neon-cyan); }
+
+/* Cantos menos arredondados + colchetes de HUD nos cards */
+.card { border-radius: 6px; }
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+    opacity: 0.55;
+    --c: var(--neon-cyan);
+    background:
+        linear-gradient(var(--c), var(--c)) top left / 12px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) top left / 2px 12px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 12px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 2px 12px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 12px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 2px 12px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 12px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 2px 12px no-repeat;
+}
+
+/* Barra de XP segmentada, estilo jogo */
+.xp-bar-bg { height: 14px; border-radius: 2px; }
+.xp-bar-fill { border-radius: 0; }
+.xp-bar-fill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 8px, rgba(0,0,0,0.55) 8px 10px);
+    z-index: 1;
+}
+
+/* Botões "físicos" em pixel */
+.quest-form button, .redeem-btn, .advance-btn {
+    border-radius: 3px;
+    font-family: 'Silkscreen', monospace;
+    box-shadow: 0 4px 0 #0369a1;
+}
+.quest-form button:active, .redeem-btn:active, .advance-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #0369a1;
+}
+
+/* Scanlines CRT sutis sobre tudo */
+html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 3px);
+    opacity: 0.35;
+}
+
+/* Imagens pixel art nítidas */
+img, .profile-banner { image-rendering: pixelated; }
+
+.hero-art {
+    height: 220px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border-glass);
+    background: url('../img/skyline.svg') center bottom / cover no-repeat;
+    image-rendering: pixelated;
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYZERO — Your life. Your quests.</title>
+    <!-- Ligação com o seu arquivo CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+<script src="js/extras.js"></script>
+
+    <!-- BARRA DE NAVEGAÇÃO (As 4 Abas) -->
+    
+    </header>
+
+    <header class="navbar">
+        <div class="logo">DAYZERO</div>
+        <nav>
+            <button class="nav-btn active" data-target="central">Central</button>
+            <button class="nav-btn" data-target="perfil">Perfil</button>
+            <button class="nav-btn" data-target="campanhas">Campanhas</button>
+            <button class="nav-btn" data-target="loja">Loja</button>
+            <button class="nav-btn" data-target="historico">Histórico</button>
+        </nav>
+        <div class="credits-pill" title="Seus créditos para gastar na Loja">
+            <span>◈</span> <strong id="nav-credits">50</strong> CR
+        </div>
+    </header>
+
+    <!-- CONTEÚDO DAS ABAS -->
+    <main class="main-container">
+        
+        <!-- ABA 1: CENTRAL -->
+        <!-- ABA 1: CENTRAL -->
+        <section id="central" class="tab-content active">
+    <h1>O próximo nível começa hoje.</h1>
+    <p class="subtitle">Gerencie suas missões diárias e acompanhe o progresso dos seus grandes projetos.</p>
+
+    <div class="hero-art"></div>   
+
+    <div class="grid-layout">
+        <!-- Missões ... -->
+                <!-- COLUNA ESQUERDA: Missões -->
+                <div class="card">
+                    <h2>Missões de hoje</h2>
+                    
+                    <form id="quest-form" class="quest-form">
+                        <input type="text" id="quest-input" placeholder="Nova missão..." required>
+                        <select id="quest-skill">
+                            <option value="dev">Desenvolvimento (+25 XP)</option>
+                            <option value="focus">Foco (+25 XP)</option>
+                        </select>
+                        <button type="submit">+</button>
+                    </form>
+
+                    <ul id="quest-list" class="quest-list"></ul>
+                </div>
+
+                <!-- COLUNA DIREITA: Campanhas em Destaque -->
+                <div class="card">
+                    <h2>Campanhas em destaque</h2>
+                    <div id="featured-campaigns-list" class="featured-campaigns-list"></div>
+                </div>
+            </div>
+        </section>
+
+                    <!-- Onde o JavaScript vai desenhar as missões -->
+                    <ul id="quest-list" class="quest-list"></ul>
+                </div>
+                </div>
+                <div class="card">
+                    <h2>Campanhas em destaque</h2>
+                    <!-- Aqui vão os projetos -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 2: PERFIL -->
+        
+        <!-- ABA 2: PERFIL -->
+        <section id="perfil" class="tab-content">
+            <div class="profile-banner">
+                <div class="banner-overlay"></div>
+                <span class="banner-tag">SYS.STATUS // ONLINE</span>
+            </div>
+            <div class="profile-grid">
+                
+                <!-- COLUNA ESQUERDA: Identidade e Status -->
+                <aside class="card profile-sidebar">
+                    <div class="avatar-box">
+                        <div class="avatar-placeholder">DZ</div>
+                        <span class="level-badge">LVL 01</span>
+                    </div>
+                    <h2 class="player-name">Jogador</h2>
+                    <p class="player-title">Iniciante da Jornada</p>
+                    
+                    <div class="stats-list">
+                        <div class="stat-item">
+                            <span>Sequência</span>
+                            <strong>1 dia</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Missões Feitas</span>
+                            <strong>0</strong>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- COLUNA DIREITA: Habilidades e Conquistas -->
+                <div class="profile-main">
+                    <!-- Bloco de Consistência Semanal -->
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <h2 style="margin-bottom: 0;">Consistência da Semana</h2>
+                            <span style="font-family: 'Share Tech Mono', monospace; color: var(--neon-cyan); font-size: 0.85rem;">ATIVIDADE RECENTE</span>
+                        </div>
+                        <div id="week-tracker" class="week-tracker"></div>
+                    </div>
+
+                    <!-- Bloco de Habilidades -->
+                    <div class="card">
+                        <h2>Matriz de Habilidades</h2>
+                        <div class="skills-container">
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span>Desenvolvimento</span>
+                                    <span>LVL 1 (0/100 XP)</span>
+                                </div>
+                                <div class="xp-bar-bg">
+                                    <div class="xp-bar-fill" style="width: 15%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span>Foco & Disciplina</span>
+                                    <span>LVL 1 (0/100 XP)</span>
+                                </div>
+                                <div class="xp-bar-bg">
+                                    <div class="xp-bar-fill" style="width: 40%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloco de Conquistas (Badges estilo Steam) -->
+                    <div class="card">
+                        <h2>Vitrine de Conquistas</h2>
+                        <div class="badges-grid">
+                            <div class="badge unlocked" title="Primeiro Passo: Criou o DAYZERO">🚀</div>
+                            <div class="badge locked" title="Bloqueada">🔒</div>
+                            <div class="badge locked" title="Bloqueada">🔒</div>
+                            <div class="badge locked" title="Bloqueada">🔒</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+       <!-- ABA 3: CAMPANHAS -->
+        <section id="campanhas" class="tab-content">
+            <h1>Gerenciador de Campanhas</h1>
+            <p class="subtitle">Projetos de longo prazo que guiam a sua evolução.</p>
+
+            <!-- Formulário para criar nova campanha -->
+            <form id="campaign-form" class="quest-form" style="max-width: 600px; margin-top: 20px;">
+                <input type="text" id="campaign-input" placeholder="Nome da nova campanha..." required>
+                <select id="campaign-skill">
+                    <option value="dev">Desenvolvimento</option>
+                    <option value="focus">Foco & Disciplina</option>
+                </select>
+                <button type="submit">+</button>
+            </form>
+
+            <!-- Onde o JS vai desenhar os cards das campanhas -->
+            <div id="campaigns-grid" class="grid-layout"></div>
+        </section>
+
+        <!-- ABA 4: HISTÓRICO -->
+        <section id="historico" class="tab-content">
+            <h1>Log de Evolução</h1>
+            <p class="subtitle">Registro cronológico de todas as suas conquistas.</p>
+
+            <div class="card" style="margin-top: 24px;">
+                <ul id="history-list" class="history-list"></ul>
+            </div>
+        </section>
+
+    <!-- Ligação com os arquivos JavaScript -->
+    <script src="js/state.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/extras.js?v=2"></script>
+</body>
+</html>
+
+<!-- ABA 5: LOJA DE RECOMPENSAS -->
+        <section id="loja" class="tab-content">
+            <h1>Loja de Recompensas</h1>
+            <p class="subtitle">Troque os créditos conquistados nas missões por recompensas reais sem culpa.</p>
+
+            <!-- Formulário para criar recompensa personalizada -->
+            <form id="reward-form" class="quest-form" style="max-width: 650px;">
+                <input type="text" id="reward-input" placeholder="Nova recompensa (ex: Ler mangá 30min)..." required>
+                <input type="number" id="reward-cost" placeholder="Custo (CR)" min="10" max="1000" value="50" style="width: 120px;" required>
+                <button type="submit">+</button>
+            </form>
+
+            <div id="rewards-grid" class="rewards-grid"></div>
+        </section>
